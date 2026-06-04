@@ -1,0 +1,21 @@
+services:
+  forge-postgres:
+    image: postgres:latest
+    container_name: forge-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: forgepass
+      POSTGRES_DB: forge
+    volumes:
+      - forge-db:/var/lib/postgresql
+    ports:
+      - "40000:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  forge-db:
